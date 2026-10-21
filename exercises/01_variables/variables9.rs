@@ -1,6 +1,9 @@
 fn main() {
+
+    let greeting = "Hello";
+
     {
-        let greeting = "Hello";
+        // let greeting = "Hello";
         println!("{greeting} from inside the block");
     }
 

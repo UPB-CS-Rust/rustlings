@@ -1,6 +1,6 @@
 // TODO: Fix the compiler error by changing the function declaration so that
 // it can be called while computing a constant.
-fn square(x: u32) -> u32 {
+const fn square(x: u32) -> u32 {
     x * x
 }
 

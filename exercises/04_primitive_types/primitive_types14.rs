@@ -1,7 +1,7 @@
 // TODO: Return both the quotient and the remainder of the division.
 // You need to change the return type and the function body.
-fn div_rem(a: u32, b: u32) -> u32 {
-    a / b
+fn div_rem(a: u32, b: u32) -> (u32, u32) {
+    (a / b, a % b)
 }
 
 fn main() {

@@ -1,7 +1,7 @@
 // Counts how many of the three arguments are `true`.
 fn count_true(a: bool, b: bool, c: bool) -> u32 {
     // TODO: Fix the compiler error.
-    a + b + c
+    a as u32 + b as u32 + c as u32
 }
 
 fn main() {

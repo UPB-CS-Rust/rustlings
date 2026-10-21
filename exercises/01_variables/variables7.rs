@@ -1,6 +1,6 @@
 fn main() {
     // TODO: Fix the compiler error without removing or reordering any lines.
-    let counter = 0;
+    let mut counter = 0;
     counter += 1;
     counter += 2;
     counter *= 3;

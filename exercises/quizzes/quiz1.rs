@@ -12,6 +12,15 @@
 // the quantity bought.
 // fn calculate_price_of_apples(???) -> ??? { ??? }
 
+fn calculate_price_of_apples(napple: u32) -> u32 {
+    if napple <= 40 {
+        napple * 2
+    }
+    else {
+        napple
+    }
+}
+
 fn main() {
     // You can optionally experiment here.
 }

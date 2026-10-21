@@ -4,7 +4,7 @@ fn countdown_number(n: u64) -> u64 {
     let mut result = 0;
 
     // TODO: This builds 12345 instead of 54321. Reverse the range!
-    for digit in 1..=n {
+    for digit in (1..=n).rev() {
         result = result * 10 + digit;
     }
 
@@ -16,7 +16,7 @@ fn sum_of_multiples_of_3(limit: u32) -> u32 {
     let mut sum = 0;
 
     // TODO: Use `step_by` to only visit multiples of 3. Don't use `if`!
-    for n in 0..=limit {
+    for n in (0..=limit).step_by(3) {
         sum += n;
     }
 

@@ -1,5 +1,6 @@
+const GREETING: &str = "Hello";
+
 fn main() {
-    const GREETING: &str = "Hello";
 
     println!("{GREETING} has {} letters", greeting_len());
     assert_eq!(greeting_len(), 5);

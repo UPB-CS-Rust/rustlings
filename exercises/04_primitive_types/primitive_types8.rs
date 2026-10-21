@@ -2,7 +2,7 @@
 fn average(a: u32, b: u32, c: u32) -> f64 {
     // TODO: Fix the compiler error. You'll need to convert the integers
     // into `f64` using `as`.
-    (a + b + c) / 3
+    (a + b + c) as f64 / 3f64
 }
 
 fn main() {

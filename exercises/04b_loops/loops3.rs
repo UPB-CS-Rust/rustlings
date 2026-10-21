@@ -1,13 +1,6 @@
 // Returns 1 + 2 + ... + n
 fn sum_to(n: u32) -> u32 {
-    let mut total = 0;
-
-    // TODO: The sum should include `n` itself.
-    for i in 1..n {
-        total += i;
-    }
-
-    total
+    (n * (n + 1)) / 2
 }
 
 // Returns 1 * 2 * ... * n (and 1 for n = 0)
@@ -15,7 +8,7 @@ fn factorial(n: u64) -> u64 {
     let mut product = 1;
 
     // TODO: Fix the range.
-    for i in 0..n {
+    for i in 1..(n + 1) {
         product *= i;
     }
 

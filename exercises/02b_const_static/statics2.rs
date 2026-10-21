@@ -10,7 +10,7 @@ static WEEKDAYS: [&str; 7] = [
 
 // TODO: Fix the compiler error by adding the right lifetime to the return type.
 // Hint: The returned string lives as long as the whole program.
-fn weekday_name(index: usize) -> &str {
+fn weekday_name(index: usize) -> &'static str {
     WEEKDAYS[index]
 }
 

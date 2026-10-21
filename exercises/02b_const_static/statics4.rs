@@ -5,6 +5,7 @@ static VISITS: AtomicU32 = AtomicU32::new(0);
 
 fn visit() {
     // TODO: Increase `VISITS` by 1.
+    VISITS.fetch_add(1, Ordering::Relaxed);
 }
 
 fn main() {

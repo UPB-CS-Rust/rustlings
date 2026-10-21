@@ -4,7 +4,7 @@ fn digit_sum(mut n: u32) -> u32 {
     let mut sum = 0;
 
     // TODO: Fix the condition of this `while` loop.
-    while n > 10 {
+    while n > 0 {
         sum += n % 10;
         n /= 10;
     }

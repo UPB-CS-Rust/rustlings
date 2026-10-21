@@ -1,6 +1,6 @@
 fn describe(count: u32) -> &'static str {
     // TODO: Fix the compiler error. In Rust, a number is not a `bool`.
-    if count {
+    if count > 0 {
         "some items"
     } else {
         "empty"

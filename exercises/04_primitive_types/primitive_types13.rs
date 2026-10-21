@@ -1,13 +1,13 @@
 // TODO: Fix the type of the parameter so that the function can be called
 // with arrays of 4 elements.
-fn sum4(numbers: [i32; 3]) -> i32 {
+fn sum4(numbers: [i32; 4]) -> i32 {
     numbers[0] + numbers[1] + numbers[2] + numbers[3]
 }
 
 // Returns the element at `row` and `column` of a 2D grid (an array of arrays).
 fn get_cell(grid: [[char; 3]; 2], row: usize, column: usize) -> char {
     // TODO: The test for this function fails. Fix the indexing!
-    grid[column][row]
+    grid[row][column]
 }
 
 fn main() {

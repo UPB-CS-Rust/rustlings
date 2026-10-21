@@ -2,19 +2,31 @@
 // Drinking a potion increases it, but it can't go above 255.
 fn drink_potion(health: u8, potion: u8) -> u8 {
     // TODO: This panics on overflow. Make the result stop at 255 instead.
-    health + potion
+    if 255 - potion <= health {
+        255
+    } else {
+        health + potion
+    }
 }
 
 // Taking damage reduces the health, but it can't go below 0.
 fn take_damage(health: u8, damage: u8) -> u8 {
     // TODO: This panics on underflow. Make the result stop at 0 instead.
-    health - damage
+    if health <= damage {
+        0
+    } else {
+        health - damage
+    }
 }
 
 // An 8-bit counter that starts again at 0 after 255.
 fn tick(counter: u8) -> u8 {
     // TODO: Make the counter wrap around instead of panicking.
-    counter + 1
+    if counter == 255 {
+        0
+    } else {
+        counter + 1
+    }
 }
 
 fn main() {

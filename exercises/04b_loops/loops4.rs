@@ -1,11 +1,11 @@
 // Returns the biggest number in the array.
 fn max_of(numbers: [i32; 5]) -> i32 {
     // TODO: Fix the compiler error.
-    let max = numbers[0];
+    let mut max = numbers[0];
 
-    for n in numbers {
-        if n > max {
-            max = n;
+    for n in 1..5 {
+        if numbers[n] > max {
+            max = numbers[n];
         }
     }
 

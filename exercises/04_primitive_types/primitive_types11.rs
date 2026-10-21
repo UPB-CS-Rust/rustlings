@@ -1,14 +1,18 @@
 // Converts a digit character like '7' into the number 7.
 fn digit_value(c: char) -> u32 {
     // TODO: Fix this function. `as u32` gives the Unicode code point.
-    c as u32
+    c as u32 - 48
 }
 
 // Shifts a lowercase ASCII letter by one position in the alphabet.
 // 'a' becomes 'b', 'b' becomes 'c', ..., and 'z' becomes 'a' again.
 fn shift_letter(c: char) -> char {
     // TODO: This works, except for 'z'. Make it wrap around.
-    (c as u8 + 1) as char
+    if c == 'z' {
+        'a'
+    } else {
+        char::from_u32((c as u32 + 1)).unwrap()
+    }
 }
 
 fn main() {

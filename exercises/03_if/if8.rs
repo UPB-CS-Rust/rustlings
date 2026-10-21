@@ -6,7 +6,10 @@
 fn triangle_kind(a: u32, b: u32, c: u32) -> &'static str {
     // TODO: Add the missing check for invalid triangles.
 
-    if a == b && b == c {
+    if a == 0 || b == 0 || c == 0
+    || a + b <= c || a + c <= b || b + c <= a {
+        "invalid"
+    } else if a == b && b == c {
         "equilateral"
     } else if a == b || b == c || a == c {
         "isosceles"

@@ -1,7 +1,21 @@
 // Splits a duration given in seconds into (hours, minutes, seconds).
 // For example, 3725 seconds are 1 hour, 2 minutes and 5 seconds.
 // TODO: Add the return type and implement the function.
-fn split_duration(total_seconds: u32) {}
+fn split_duration(mut total_seconds: u32) -> (u32, u32, u32) {
+    let mut hours: u32 = 0;
+    let mut minutes: u32 = 0;
+    let mut seconds: u32 = 0;
+    if total_seconds > 3600 {
+        hours = total_seconds / 3600;
+        total_seconds = total_seconds % 3600;
+    }
+    if total_seconds > 60 {
+        minutes = total_seconds / 60;
+        total_seconds = total_seconds % 60;
+    }
+    seconds = total_seconds;
+    (hours, minutes, seconds)
+}
 
 fn main() {
     // You can optionally experiment here.

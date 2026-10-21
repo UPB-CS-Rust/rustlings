@@ -4,7 +4,11 @@ const TOLERANCE: f64 = 1e-9;
 fn is_close(a: f64, b: f64) -> bool {
     // TODO: Comparing floats with `==` is dangerous!
     // Use `TOLERANCE` to fix this function.
-    a == b
+    if a > b {
+        TOLERANCE >= a - b
+    } else {
+        TOLERANCE >= b - a
+    }
 }
 
 fn main() {

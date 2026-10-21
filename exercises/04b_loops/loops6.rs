@@ -5,14 +5,11 @@ fn sum_until_zero(numbers: [i32; 8]) -> i32 {
     let mut sum = 0;
 
     for n in numbers {
-        if n < 0 {
-            // TODO: Negative numbers should only be skipped.
+        if (n > 0) {
+            sum += n;
+        } else if (n == 0) {
             break;
         }
-
-        // TODO: Stop the loop when `n` is zero.
-
-        sum += n;
     }
 
     sum

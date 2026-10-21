@@ -5,6 +5,8 @@ fn sign(n: i32) -> &'static str {
         "positive"
     } else if n < 0 {
         "negative"
+    } else {
+        "zero"
     }
 }
 

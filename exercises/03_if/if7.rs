@@ -1,15 +1,15 @@
 fn grade(score: u32) -> char {
     // TODO: Every score of 60 or more gets a 'D'. Fix the logic!
-    if score >= 60 {
-        'D'
-    } else if score >= 70 {
-        'C'
-    } else if score >= 80 {
-        'B'
-    } else if score >= 90 {
-        'A'
-    } else {
+    if score < 60 {
         'F'
+    } else if score < 70 {
+        'D'
+    } else if score < 80 {
+        'C'
+    } else if score < 90 {
+        'B'
+    } else {
+        'A'
     }
 }
 

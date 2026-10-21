@@ -6,7 +6,7 @@
 // So 1996, 2000 and 2024 are leap years, but 1900 and 2023 aren't.
 fn is_leap_year(year: u32) -> bool {
     // TODO: Fix the condition using the logical operators `&&`, `||` and `!`.
-    year % 4 == 0
+    year % 4 == 0 && year % 100 != 0 || year % 400 == 0
 }
 
 fn main() {

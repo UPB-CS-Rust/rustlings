@@ -7,7 +7,7 @@ fn main() {
     let perimeter = {
         let double_width = 2 * width;
         let double_height = 2 * height;
-        double_width + double_height;
+        double_width + double_height
     };
 
     println!("Perimeter: {perimeter}");
