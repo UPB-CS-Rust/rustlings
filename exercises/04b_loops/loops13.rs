@@ -6,9 +6,9 @@
 fn fizzbuzz(n: u32) -> &'static str {
     // TODO: Numbers divisible by 15 never return "FizzBuzz". Fix it!
     match (n % 3, n % 5) {
+        (0, 0) => "FizzBuzz",
         (0, _) => "Fizz",
         (_, 0) => "Buzz",
-        (0, 0) => "FizzBuzz",
         _ => "Number",
     }
 }
@@ -21,7 +21,9 @@ fn letter_kind(c: char) -> &'static str {
     // TODO: Add the missing arms. Combine multiple patterns with `|` and
     // use a range pattern like `'a'..='z'`.
     match c {
-        _ => "other",
+        'a'|'e'|'i'|'o'|'u' => "vowel",
+        'a'..='z' => "consonant",
+        _ => "other"
     }
 }
 

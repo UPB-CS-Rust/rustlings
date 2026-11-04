@@ -4,12 +4,20 @@ const N: usize = 6;
 
 // Returns the sum of all elements.
 fn sum(numbers: [i32; N]) -> i32 {
-    0
+    let mut sum: i32 = 0;
+    for i in numbers {
+        sum += i;
+    }
+    sum
 }
 
 // Returns the average of all elements.
 fn average(numbers: [i32; N]) -> f64 {
-    0.0
+    let mut sum: f64 = 0f64;
+    for i in numbers {
+        sum += i as f64;
+    }
+    sum / N as f64
 }
 
 fn main() {

@@ -4,7 +4,12 @@ const N: usize = 6;
 fn reversed(numbers: [i32; N]) -> [i32; N] {
     let mut result = [0; N];
 
-    // TODO: Fill `result`.
+    let mut idx: usize = N;
+
+    for i in numbers {
+        result[idx - 1] = i;
+        idx -= 1;
+    }
 
     result
 }

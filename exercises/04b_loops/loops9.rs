@@ -2,8 +2,8 @@
 // If `needle` isn't found, the length of `haystack` is returned.
 fn position_of(haystack: [char; 6], needle: char) -> usize {
     // TODO: Fix the compiler error. The loop needs the index too!
-    for (i, c) in haystack {
-        if c == needle {
+    for i in 0..6 {
+        if haystack[i] == needle {
             return i;
         }
     }

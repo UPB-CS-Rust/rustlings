@@ -1,16 +1,19 @@
 // Returns `true` if `n` is a prime number.
 fn is_prime(n: u32) -> bool {
-    if n < 2 {
+    if n <= 3 {
+        return n >= 2;
+    }
+    if n % 2 == 0 || n % 3 == 0 {
         return false;
     }
-
-    let mut d = 2;
-    // TODO: Some numbers are wrongly reported as prime. Fix the condition!
-    while d * d < n {
-        if n % d == 0 {
+    // for (..; i * i <= n; ..)
+    for i in 5..(n / 2) {
+        if i * i > n {
+            break;
+        }
+        if n % i == 0 || n % (i + 2) == 0 {
             return false;
         }
-        d += 1;
     }
 
     true
@@ -21,6 +24,11 @@ fn count_primes(from: u32, to: u32) -> u32 {
     let mut count = 0;
 
     // TODO: Use a `for` loop together with `is_prime` to count the primes.
+    for i in from..=to {
+        if is_prime(i) {
+            count += 1;
+        }
+    }
 
     count
 }

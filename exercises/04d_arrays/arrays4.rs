@@ -3,7 +3,10 @@ const N: usize = 5;
 // Returns the element at `index`, or 0 if the index is out of bounds.
 fn get_or_zero(numbers: [i32; N], index: usize) -> i32 {
     // TODO: This panics for invalid indices. Fix it!
-    numbers[index]
+    match index {
+        ..N => numbers[index],
+        _ => 0
+    }
 }
 
 fn main() {

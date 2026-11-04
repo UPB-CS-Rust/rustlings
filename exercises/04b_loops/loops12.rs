@@ -4,6 +4,7 @@ fn age_group(age: u32) -> &'static str {
         0..=12 => "child",
         13..=19 => "teenager",
         20..=64 => "adult",
+        65.. => "senior"
     }
 }
 

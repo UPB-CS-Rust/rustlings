@@ -31,23 +31,52 @@ static MEASUREMENTS: AtomicU32 = AtomicU32::new(0);
 // TODO: Implement the functions below by replacing the `todo!()`s.
 
 fn average(temperatures: [f64; DAYS]) -> f64 {
-    todo!()
+    let mut temps: f64 = 0f64;
+    for i in temperatures {
+        temps += i;
+    }
+    temps / DAYS as f64
 }
 
 fn count_freezing(temperatures: [f64; DAYS]) -> u32 {
-    todo!()
+    let mut f: u32 = 0u32;
+    for i in temperatures {
+        if i < FREEZING_POINT {
+            f += 1;
+        }
+    }
+    f
 }
 
 fn warmest_day(temperatures: [f64; DAYS]) -> usize {
-    todo!()
+    let mut maxt:usize = 0;
+    for i in 1..DAYS {
+        if temperatures[i] > temperatures[maxt] {
+            maxt = i
+        }
+    }
+    maxt
 }
 
 fn classify(temperature: f64) -> &'static str {
-    todo!()
+    //   - below 0.0: "freezing"
+    //   - from 0.0 up to (but not including) 15.0: "cold"
+    //   - from 15.0 up to (but not including) 25.0: "mild"
+    //   - 25.0 and above: "hot"
+    match temperature {
+        ..0.0 => "freezing",
+        ..15.0 => "cold",
+        ..25.0 => "mild",
+        25.0.. => "hot",
+        _ => "kevin"
+    }
 }
 
 fn record_measurement() -> u32 {
-    todo!()
+    // - `record_measurement`: Every call should increase the static counter
+    //   `MEASUREMENTS` by 1 and return the new total.
+    MEASUREMENTS.fetch_add(1, Ordering::SeqCst);
+    MEASUREMENTS.load(Ordering::Relaxed)
 }
 
 fn main() {

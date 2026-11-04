@@ -4,12 +4,23 @@ const N: usize = 8;
 
 // Returns `true` if `target` is in the array.
 fn contains(letters: [char; N], target: char) -> bool {
+    for c in letters {
+        if c == target {
+            return true;
+        }
+    }
     false
 }
 
 // Returns how many times `target` appears in the array.
 fn count(letters: [char; N], target: char) -> u32 {
-    0
+    let mut count: u32 = 0;
+    for c in letters {
+        if c == target {
+            count += 1;
+        }
+    }
+    count
 }
 
 fn main() {

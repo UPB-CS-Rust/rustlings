@@ -1,7 +1,7 @@
 // TODO: Make this function increase the caller's counter by `amount`.
 // You need to change the parameter type and the body.
-fn increase(counter: u32, amount: u32) {
-    counter + amount;
+fn increase(counter: &mut u32, amount: u32) {
+    *counter += amount;
 }
 
 fn main() {

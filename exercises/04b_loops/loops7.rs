@@ -1,20 +1,17 @@
 // Finds the first pair `(a, b)` with `1 <= a <= b <= 10` and `a * b == target`.
 // "First" means the smallest `a`. Returns `(0, 0)` if there is no such pair.
 fn find_factors(target: u32) -> (u32, u32) {
-    let mut result = (0, 0);
-
     // TODO: The search continues after a pair is found and returns the
     // *last* pair instead of the first. Use a loop label to fix this.
     for a in 1..=10 {
         for b in a..=10 {
             if a * b == target {
-                result = (a, b);
-                break;
+                return (a, b);
             }
         }
     }
 
-    result
+    (0, 0)
 }
 
 fn main() {

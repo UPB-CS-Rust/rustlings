@@ -1,7 +1,13 @@
 // Returns the n-th Fibonacci number: 0, 1, 1, 2, 3, 5, 8, 13, 21, ...
 fn fibonacci(n: u32) -> u64 {
     // TODO: Implement this function recursively (it should call itself).
-    0
+    if n < 2 {
+        return n as u64;
+    }
+    if n == 2 {
+        return 1u64;
+    }
+    fibonacci(n - 1) + fibonacci(n - 2)
 }
 
 fn main() {

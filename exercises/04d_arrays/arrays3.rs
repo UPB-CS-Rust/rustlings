@@ -17,12 +17,12 @@ mod tests {
         b[0] = 100;
 
         // TODO: Replace the `???` with the correct values.
-        assert_eq!(a, ???);
-        assert_eq!(b, ???);
+        assert_eq!(a, [1, 2, 3]);
+        assert_eq!(b, [100, 2, 3]);
 
         let c = [5, 5, 5];
         let returned = change(c);
-        assert_eq!(returned, ???);
-        assert_eq!(c, ???);
+        assert_eq!(returned, 99);
+        assert_eq!(c, [5, 5, 5]);
     }
 }

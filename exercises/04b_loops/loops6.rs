@@ -5,9 +5,9 @@ fn sum_until_zero(numbers: [i32; 8]) -> i32 {
     let mut sum = 0;
 
     for n in numbers {
-        if (n > 0) {
+        if n > 0 {
             sum += n;
-        } else if (n == 0) {
+        } else if n == 0 {
             break;
         }
     }

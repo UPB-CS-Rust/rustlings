@@ -10,7 +10,14 @@
 fn collatz_steps(mut n: u64) -> u32 {
     let mut steps = 0;
 
-    // TODO: Write a `while` loop that computes the number of steps.
+    while n != 1 {
+        if n % 2 == 0 {
+            n /= 2;
+        } else {
+            n = n * 3 + 1;
+        }
+        steps += 1;
+    }
 
     steps
 }

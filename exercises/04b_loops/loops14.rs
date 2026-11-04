@@ -11,13 +11,11 @@ fn shipping_cost(weight: u32, express: bool) -> u32 {
     let base = match weight {
         0 => return u32::MAX,
         1..=500 => 300,
-        501..=2000 => todo!(),
-        _ => todo!(),
+        501..=2000 =>700,
+        _ => 700 + (weight - 1000 - 1) / 1000 * 100,
     };
 
-    match base {
-        _ => todo!(),
-    }
+    base * (1 + express as u32)
 }
 
 fn main() {

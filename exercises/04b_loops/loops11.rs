@@ -11,6 +11,11 @@ fn multiplication_table() -> [[usize; SIZE]; SIZE] {
     let mut table = [[0; SIZE]; SIZE];
 
     // TODO: Fill the table using nested loops.
+    for i in 0..SIZE {
+        for j in 0..SIZE {
+            table[i][j] = (i + 1) * (j + 1);
+        }
+    }
 
     table
 }

@@ -8,7 +8,7 @@ fn first_negative(numbers: [i32; N]) -> usize {
     while i < N {
         if numbers[i] < 0 {
             // TODO: Fix the compiler error. We want to leave the function here.
-            i
+            return i;
         }
         i += 1;
     }

@@ -8,7 +8,7 @@ fn double(x: i32) -> i32 {
 
 // TODO: Fix the compiler error by adding the type of the parameter `f`.
 // `f` is a function that takes an `i32` and returns an `i32`.
-fn apply_twice(f, x: i32) -> i32 {
+fn apply_twice(f: fn(i32)->i32, x: i32) -> i32 {
     f(f(x))
 }
 

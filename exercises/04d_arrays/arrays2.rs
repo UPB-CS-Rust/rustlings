@@ -1,6 +1,6 @@
 fn main() {
     // TODO: Fix the compiler error.
-    let scores = [0; 3];
+    let mut scores = [0; 3];
 
     scores[0] = 10;
     scores[1] = 25;

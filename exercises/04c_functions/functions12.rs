@@ -4,7 +4,7 @@ fn gcd(a: u64, b: u64) -> u64 {
         a
     } else {
         // TODO: Fix the recursive call.
-        gcd(b, a / b)
+        gcd(b, a % b)
     }
 }
 
@@ -12,7 +12,7 @@ fn gcd(a: u64, b: u64) -> u64 {
 // Hint: lcm(a, b) = a * b / gcd(a, b)
 fn lcm(a: u64, b: u64) -> u64 {
     // TODO: Use the function `gcd` to implement this function.
-    0
+    a * b / gcd(a, b)
 }
 
 fn main() {
