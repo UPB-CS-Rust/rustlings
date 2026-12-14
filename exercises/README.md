@@ -16,6 +16,12 @@
 | ownership              | §4.1                |
 | borrowing              | §4.2-3              |
 | lifetime_labels        | §10.3               |
+| trait_basics           | §10.2, §5.3         |
+| generic_basics         | §10.1               |
+| option_basics          | §6.1-3              |
+| result_basics          | §9.2-3              |
+| heap                   | §8, §15.1-5         |
+| dyn_dispatch           | §18.2               |
 | vecs                   | §8.1                |
 | move_semantics         | §4.1-2              |
 | structs                | §5.1, §5.3          |

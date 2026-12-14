@@ -1857,6 +1857,782 @@ dir = "quizzes"
 hint = """
 No hints this time ;)"""
 
+# TRAIT BASICS
+
+[[exercises]]
+name = "trait_basics1"
+dir = "04k_traits"
+hint = """
+A trait describes behavior that types can have. A type gets this behavior
+with an `impl` block:
+
+```
+impl Speak for Cat {
+    fn speak(&self) -> &'static str {
+        "..."
+    }
+}
+```
+
+`speak` is a *method*: its first parameter is `self`. You call it with the dot
+syntax: `cat.speak()`.
+https://doc.rust-lang.org/book/ch10-02-traits.html"""
+
+[[exercises]]
+name = "trait_basics2"
+dir = "04k_traits"
+hint = """
+Inside a method, `self` is the value the method was called on. With `&self`,
+it is a reference to that value, so you access its fields with `self.width`.
+
+A plain `width` would be a variable named `width`, which doesn't exist here."""
+
+[[exercises]]
+name = "trait_basics3"
+dir = "04k_traits"
+hint = """
+`&self` only allows reading. A method that changes the value needs
+`&mut self`, both in the trait and in the `impl`.
+
+Calling such a method requires a mutable variable: `let mut clicker = ...`.
+`clicker.click()` then borrows `clicker` mutably for the call."""
+
+[[exercises]]
+name = "trait_basics4"
+dir = "04k_traits"
+hint = """
+There are three ways to take `self`:
+- `&self` borrows the value (read only),
+- `&mut self` borrows it mutably,
+- `self` takes ownership: the value is moved into the method and can't be used
+  by the caller afterwards.
+
+Moving the `String` out of the ticket is only possible if the method owns the
+ticket."""
+
+[[exercises]]
+name = "trait_basics5"
+dir = "04k_traits"
+hint = """
+A trait method can have a *default implementation*: a body in the trait itself.
+Types implementing the trait get it for free, but they can also override it.
+
+Inside the default method, you can call the other methods of the trait with
+`self.name()`. `format!` works like `println!` but returns a `String`."""
+
+[[exercises]]
+name = "trait_basics6"
+dir = "04k_traits"
+hint = """
+Traits can also contain:
+- *associated constants*: `const SIDES: u32;`
+- *associated functions* without `self`, like constructors. Inside a trait,
+  `Self` means "the type that implements the trait".
+
+They are used with the type name and `::`: `Square::SIDES`, `Square::unit()`."""
+
+[[exercises]]
+name = "trait_basics7"
+dir = "04k_traits"
+hint = """
+`{}` in `println!` and `format!` uses the trait `std::fmt::Display`. To make
+your own type printable, implement it:
+
+```
+impl fmt::Display for Point {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        write!(f, "...", ...)
+    }
+}
+```
+
+`write!` works like `format!`, but writes into the formatter `f`."""
+
+[[exercises]]
+name = "trait_basics8"
+dir = "04k_traits"
+hint = """
+Many standard traits can be implemented automatically with `#[derive(...)]`:
+- `Debug`: printing with `{:?}` (needed by `assert_eq!`)
+- `PartialEq`: comparing with `==`
+- `Clone`: the `.clone()` method
+- `Default`: `Config::default()` creates a value where every field has its
+  default value (`0`, `false`, empty `String`, ...)
+
+Read the compiler errors to find out which traits are missing."""
+
+[[exercises]]
+name = "trait_basics9"
+dir = "04k_traits"
+hint = """
+Operators like `+` are traits too! `a + b` calls `Add::add(a, b)`.
+
+The trait `std::ops::Add` has an *associated type* `Output`: the type of the
+result. Implement it like this:
+
+```
+impl Add for Vec2 {
+    type Output = Vec2;
+
+    fn add(self, other: Vec2) -> Vec2 {
+        ...
+    }
+}
+```"""
+
+[[exercises]]
+name = "trait_basics10"
+dir = "04k_traits"
+hint = """
+`trait Greeter: Named` means: every type that implements `Greeter` must also
+implement `Named` (it is a *supertrait*). That's why the default method
+`greet` can call `self.name()`.
+
+`Robot` implements `Greeter`, so it needs an implementation of `Named` too."""
+
+[[exercises]]
+name = "trait_basics11"
+dir = "04k_traits"
+hint = """
+You can implement your own traits for types you didn't write, even for
+built-in types like `i32` or `String`.
+
+In the implementation for `i32`, `self` is a `&i32`, so use `*self`.
+For `String`, `format!("{self}{self}")` creates the doubled text."""
+
+[[exercises]]
+name = "trait_basics12"
+dir = "04k_traits"
+hint = """
+The trait `From<T>` converts a value of type `T` into your type:
+
+```
+impl From<Celsius> for Fahrenheit {
+    fn from(c: Celsius) -> Self {
+        ...
+    }
+}
+```
+
+Implementing `From` gives you the opposite direction for free:
+`let f: Fahrenheit = c.into();`
+
+°F = °C * 9 / 5 + 32"""
+
+# GENERIC BASICS
+
+[[exercises]]
+name = "generic_basics1"
+dir = "04l_generics"
+hint = """
+A generic function works with many types. You declare a *type parameter* in
+angle brackets and use it like a type:
+
+```
+fn swap<T>(pair: (T, T)) -> (T, T)
+```
+
+The compiler creates a separate copy of the function for every type it is
+used with.
+https://doc.rust-lang.org/book/ch10-01-syntax.html"""
+
+[[exercises]]
+name = "generic_basics2"
+dir = "04l_generics"
+hint = """
+Not every type can be compared with `>`. The compiler only allows `>` if `T`
+is guaranteed to support it. You promise that with a *trait bound*:
+`T: PartialOrd`.
+
+`PartialOrd` is the trait behind the operators `<`, `>`, `<=` and `>=`."""
+
+[[exercises]]
+name = "generic_basics3"
+dir = "04l_generics"
+hint = """
+A type parameter can have several bounds, combined with `+`. When the list
+gets long, move the bounds into a `where` clause after the signature:
+
+```
+fn f<T>(x: T) -> String
+where
+    T: Display + Clone,
+```
+
+Here the function prints `value` (needs `Display`) and clones it (needs
+`Clone`)."""
+
+[[exercises]]
+name = "generic_basics4"
+dir = "04l_generics"
+hint = """
+Structs can be generic too: `struct Pair<T> { first: T, second: T }`.
+
+To add the two fields in a generic function, `T` must support `+`. The bound
+for that is `T: Add<Output = T>` (adding two `T` gives a `T`)."""
+
+[[exercises]]
+name = "generic_basics5"
+dir = "04l_generics"
+hint = """
+With a single type parameter `T`, both fields must have the *same* type. Use
+two type parameters to allow different types: `struct Point<T, U>`."""
+
+[[exercises]]
+name = "generic_basics6"
+dir = "04l_generics"
+hint = """
+Enums can be generic. `Maybe<T>` either holds a `T` or nothing. (The standard
+library has exactly this type: `Option<T>`. You'll use it in the next
+section.)
+
+Use `match` to return the value inside `Just`, or `default` for `Nothing`."""
+
+[[exercises]]
+name = "generic_basics7"
+dir = "04l_generics"
+hint = """
+A trait can be implemented for a generic type. Then the `impl` block needs its
+own type parameter declaration:
+
+```
+impl<T: Display> Describe for Labeled<T> { ... }
+```
+
+Read it as: "for every type `T` that implements `Display`, `Labeled<T>`
+implements `Describe`"."""
+
+[[exercises]]
+name = "generic_basics8"
+dir = "04l_generics"
+hint = """
+Your own traits can be used as bounds. `fn total_area<T: Shape>(shapes: &[T])`
+accepts a slice of any type that implements `Shape`, and can call `.area()` on
+its elements.
+
+`bigger` has two type parameters, so its arguments can be different shapes."""
+
+[[exercises]]
+name = "generic_basics9"
+dir = "04l_generics"
+hint = """
+`impl Trait` in a parameter position is a short way to write a generic
+function: `fn label(x: impl Display)` means the same as
+`fn label<T: Display>(x: T)`.
+
+In the return position, `-> impl Display` means "some type that implements
+`Display`, but I won't tell you which one"."""
+
+[[exercises]]
+name = "generic_basics10"
+dir = "04l_generics"
+hint = """
+The length of an array can be a generic parameter too! This is called a
+*const generic*:
+
+```
+fn sum<const N: usize>(numbers: [i32; N]) -> i32
+```
+
+Now the same function accepts arrays of any length."""
+
+[[exercises]]
+name = "generic_basics11"
+dir = "04l_generics"
+test = false
+hint = """
+Sometimes the compiler can't figure out the type parameter, because it only
+appears in the return type. You can specify it explicitly with the
+*turbofish* syntax: `zero::<i32>()`.
+
+You already used this kind of function: `"42".parse::<u8>()`."""
+
+# OPTION BASICS
+
+[[exercises]]
+name = "option_basics1"
+dir = "04m_option"
+hint = """
+`Option<T>` is the standard library's way to say "maybe a value":
+- `Some(value)` when there is a value,
+- `None` when there isn't.
+
+Return `None` when the division isn't possible and `Some(a / b)` otherwise.
+https://doc.rust-lang.org/std/option/"""
+
+[[exercises]]
+name = "option_basics2"
+dir = "04m_option"
+hint = """
+You can't use an `Option<u32>` like a `u32`: the value might be missing! You
+have to handle both cases, for example with `match`:
+
+```
+match age {
+    Some(years) => ...,
+    None => ...,
+}
+```"""
+
+[[exercises]]
+name = "option_basics3"
+dir = "04m_option"
+hint = """
+If you only care about the `Some` case, `if let` is shorter than `match`:
+
+```
+if let Some(nickname) = nickname {
+    // use `nickname` here
+}
+```"""
+
+[[exercises]]
+name = "option_basics4"
+dir = "04m_option"
+hint = """
+`Option` has many useful methods:
+- `x.unwrap_or(default)`: the value, or `default` if there is none.
+- `x.is_some()` / `x.is_none()`: checks without extracting the value.
+- `x.unwrap()`: the value, but *panics* if there is none. Only use it when
+  you are sure there is a value!
+
+Slices and arrays have a method `get(index)` that returns an `Option` instead
+of panicking for invalid indices."""
+
+[[exercises]]
+name = "option_basics5"
+dir = "04m_option"
+hint = """
+The `?` operator after an `Option` means: "if this is `None`, return `None`
+from the function right now; otherwise give me the value".
+
+It only works in functions that return an `Option` themselves."""
+
+[[exercises]]
+name = "option_basics6"
+dir = "04m_option"
+hint = """
+A struct field can be optional: `phone: Option<String>`.
+
+To look at the value without moving it out of the struct, match on a reference:
+`match &contact.phone { Some(phone) => ..., None => ... }`. Then `phone` is a
+`&String`."""
+
+[[exercises]]
+name = "option_basics7"
+dir = "04m_option"
+hint = """
+`slot.take()` moves the value out of an `Option` behind a `&mut` reference and
+leaves `None` in its place. It returns the value as an `Option`.
+
+`slot.replace(value)` puts a new value in and returns the old one."""
+
+[[exercises]]
+name = "option_basics8"
+dir = "04m_option"
+hint = """
+Loop over the slice with `.iter().enumerate()` to get the index and the
+element. Return `Some(index)` as soon as you find the target, and `None` after
+the loop."""
+
+[[exercises]]
+name = "option_basics9"
+dir = "04m_option"
+hint = """
+You can match on a tuple of two `Option`s to handle all combinations at once:
+
+```
+match (a, b) {
+    (Some(x), Some(y)) => ...,
+    (Some(x), None) | (None, Some(x)) => ...,
+    (None, None) => ...,
+}
+```"""
+
+[[exercises]]
+name = "option_basics10"
+dir = "04m_option"
+hint = """
+`unwrap` panics if there is no value. `expect("message")` does the same but
+lets you choose the panic message, which makes bugs easier to find.
+
+The test `#[should_panic(expected = "...")]` checks that the function panics
+with a message containing the given text."""
+
+# RESULT BASICS
+
+[[exercises]]
+name = "result_basics1"
+dir = "04n_result"
+hint = """
+`Result<T, E>` is the return type of operations that can fail:
+- `Ok(value)` on success,
+- `Err(error)` on failure, with a description of what went wrong.
+
+Return `Err(String::from("..."))` with the messages the tests expect.
+https://doc.rust-lang.org/book/ch09-02-recoverable-errors-with-result.html"""
+
+[[exercises]]
+name = "result_basics2"
+dir = "04n_result"
+hint = """
+Handle both variants of the `Result` with `match`:
+
+```
+match result {
+    Ok(value) => ...,
+    Err(message) => ...,
+}
+```"""
+
+[[exercises]]
+name = "result_basics3"
+dir = "04n_result"
+hint = """
+`text.parse::<i32>()` returns a `Result<i32, ParseIntError>`: parsing can
+fail if the text isn't a number.
+
+Just like with `Option`, the `?` operator returns the error from the function
+right away, or gives you the value if it worked. The function must return a
+`Result` with a matching error type."""
+
+[[exercises]]
+name = "result_basics4"
+dir = "04n_result"
+test = false
+hint = """
+The `?` operator can only be used in functions that return a `Result` (or an
+`Option`). `main` can return a `Result` too:
+
+```
+fn main() -> Result<(), ParseIntError> {
+    ...
+    Ok(())
+}
+```
+
+If `main` returns an `Err`, the program prints the error and exits with a
+failure."""
+
+[[exercises]]
+name = "result_basics5"
+dir = "04n_result"
+hint = """
+A `String` error is fine for messages, but an enum lets the caller react to
+each kind of error differently. Variants can carry data:
+`Err(WithdrawError::NotEnoughMoney { missing: 30 })`."""
+
+[[exercises]]
+name = "result_basics6"
+dir = "04n_result"
+hint = """
+`?` can convert the error automatically! If your error type implements
+`From<ParseIntError>`, then `?` on a `Result<_, ParseIntError>` turns the
+`ParseIntError` into your error type:
+
+```
+impl From<ParseIntError> for OrderError {
+    fn from(e: ParseIntError) -> Self {
+        OrderError::NotANumber(e)
+    }
+}
+```"""
+
+[[exercises]]
+name = "result_basics7"
+dir = "04n_result"
+hint = """
+`Result` and `Option` can be converted into each other:
+- `result.ok()` turns `Ok(v)` into `Some(v)` and `Err(_)` into `None`.
+- `option.ok_or(error)` turns `Some(v)` into `Ok(v)` and `None` into
+  `Err(error)`.
+
+`text.split_once('=')` returns `Some((left, right))` if the text contains a
+`=`, otherwise `None`."""
+
+[[exercises]]
+name = "result_basics8"
+dir = "04n_result"
+hint = """
+Use a `for` loop and `?` inside of it: the first text that isn't a number
+makes the whole function return its error, and the remaining texts aren't
+even looked at."""
+
+[[exercises]]
+name = "result_basics9"
+dir = "04n_result"
+hint = """
+When an error is a bug that should never happen, it's fine to panic. But when
+it can happen in normal use (like a user typing a wrong value), return a
+`Result` and let the caller decide.
+
+`unwrap_or(default)` gives the value of an `Ok`, or `default` for an `Err`.
+`is_ok()` and `is_err()` check the variant."""
+
+# QUIZ OPTION RESULT
+
+[[exercises]]
+name = "quiz_option_result"
+dir = "quizzes"
+hint = """
+No hints this time ;)"""
+
+# HEAP
+
+[[exercises]]
+name = "heap1"
+dir = "04o_heap"
+test = false
+hint = """
+`Box::new(value)` puts the value on the heap. The variable on the stack only
+holds a pointer to it. The box owns the value: when the box is dropped, the
+heap memory is freed.
+
+A `Box<i32>` isn't an `i32`. Use `*` to get to the value inside, just like
+with references.
+https://doc.rust-lang.org/book/ch15-01-box.html"""
+
+[[exercises]]
+name = "heap2"
+dir = "04o_heap"
+hint = """
+The compiler has to know the size of every type. `List` contains a `List`,
+which contains a `List`, ... so its size would be infinite!
+
+A `Box<List>` is just a pointer with a fixed size. Use it for the recursive
+field: `Cons(i32, Box<List>)`. Create boxes with `Box::new(...)`.
+https://doc.rust-lang.org/book/ch15-01-box.html#enabling-recursive-types-with-boxes"""
+
+[[exercises]]
+name = "heap3"
+dir = "04o_heap"
+hint = """
+A binary tree node has (maybe) a left and (maybe) a right child. "Maybe a boxed
+node" is written `Option<Box<Node>>`.
+
+Both functions are naturally recursive: the result for a node combines the
+node's own value with the results for its children. Use `if let Some(left) =
+&node.left` (or `match`) to look at a child without moving it."""
+
+[[exercises]]
+name = "heap4"
+dir = "04o_heap"
+hint = """
+A `Vec<T>` is a growable array stored on the heap.
+- `Vec::new()` creates an empty vector (it must be `mut` to add elements).
+- `v.push(x)` appends an element at the end (the vector grows if needed).
+- `v.len()` is the number of elements and `v[i]` accesses an element.
+https://doc.rust-lang.org/book/ch08-01-vectors.html"""
+
+[[exercises]]
+name = "heap5"
+dir = "04o_heap"
+hint = """
+- `vec![1, 2, 3]` creates a vector with these elements.
+- `for x in &v` borrows the elements (`x` is a `&i32`).
+- `for x in v` where `v` is a `&mut [i32]` borrows the elements mutably (`x`
+  is a `&mut i32`, change the element with `*x = ...`).
+- A function that only reads the elements should take a slice `&[i32]`:
+  `&v` turns a `&Vec<i32>` into a `&[i32]` automatically."""
+
+[[exercises]]
+name = "heap6"
+dir = "04o_heap"
+test = false
+hint = """
+`v.push(...)` might need more space and move all elements to a new, bigger
+heap buffer. A reference into the old buffer would then point to freed memory!
+That's why Rust doesn't allow changing the vector while a reference to one of
+its elements is still used.
+
+Copy the value out (`let first = v[0];`, `i32` is Copy) or use the reference
+before pushing."""
+
+[[exercises]]
+name = "heap7"
+dir = "04o_heap"
+hint = """
+A `String` is a growable text buffer on the heap (actually a `Vec<u8>` holding
+UTF-8 bytes).
+- `String::new()` creates an empty string.
+- `s.push(c)` appends a `char`, `s.push_str("text")` appends a `&str`.
+- `text.split_whitespace()` iterates over the words of a text.
+- `word.chars().next()` returns the first `char` of a word as an `Option`.
+https://doc.rust-lang.org/book/ch08-02-strings.html"""
+
+[[exercises]]
+name = "heap8"
+dir = "04o_heap"
+hint = """
+`s.len()` returns the length in *bytes*, not in characters! Characters outside
+of ASCII (like `ă`, `ș` or `🦀`) take more than one byte in UTF-8.
+
+To count characters, iterate over them with `s.chars()` and count them, for
+example with `s.chars().count()`."""
+
+[[exercises]]
+name = "heap9"
+dir = "04o_heap"
+hint = """
+A `HashMap<K, V>` stores key-value pairs on the heap.
+- `map.insert(key, value)` adds or replaces a value.
+- `map.get(&key)` returns an `Option<&V>`.
+- `*map.entry(key).or_insert(0) += 1;` increases the value for `key`, starting
+  at 0 if the key doesn't exist yet.
+https://doc.rust-lang.org/book/ch08-03-hash-maps.html"""
+
+[[exercises]]
+name = "heap10"
+dir = "04o_heap"
+hint = """
+- `map.get_mut(&key)` returns an `Option<&mut V>`: use it with `if let Some(x)`
+  to change a value in place.
+- `map.contains_key(&key)` checks if a key exists.
+- `map.remove(&key)` removes the entry and returns the old value as an
+  `Option`."""
+
+[[exercises]]
+name = "heap11"
+dir = "04o_heap"
+test = false
+hint = """
+A value normally has exactly one owner. `Rc<T>` (reference counted) allows
+*several* owners of the same heap value:
+- `Rc::new(value)` puts the value on the heap with a counter of 1.
+- `Rc::clone(&rc)` creates another owner (no deep copy, just counter + 1).
+- When an `Rc` is dropped, the counter goes down. The value is freed when it
+  reaches 0. `Rc::strong_count(&rc)` returns the counter.
+https://doc.rust-lang.org/book/ch15-04-rc.html"""
+
+[[exercises]]
+name = "heap12"
+dir = "04o_heap"
+hint = """
+`Rc<T>` only gives shared (read-only) access. To change a value through a
+shared reference, wrap it in a `RefCell<T>` (*interior mutability*):
+- `cell.borrow()` gives read access,
+- `cell.borrow_mut()` gives write access.
+
+The borrowing rules are then checked at *runtime*: two simultaneous
+`borrow_mut()` calls make the program panic.
+https://doc.rust-lang.org/book/ch15-05-interior-mutability.html"""
+
+[[exercises]]
+name = "heap13"
+dir = "04o_heap"
+test = false
+hint = """
+`Rc<RefCell<T>>` combines both: several owners (`Rc`) that can all change the
+shared value (`RefCell`).
+
+Here every player holds an `Rc` to the same team score. `score` should add
+points through the player's `Rc`: `*player.team_score.borrow_mut() += points;`"""
+
+[[exercises]]
+name = "heap14"
+dir = "04o_heap"
+test = false
+hint = """
+The program compiles, but `RefCell` checks the borrowing rules at runtime:
+`balance` is still borrowed (by `current`) when `borrow_mut()` is called, so the
+program panics with "already borrowed".
+
+Make the first borrow end before the mutable borrow: copy the value out
+(`let current = *account.borrow();`) so that the temporary borrow ends at the
+end of that line."""
+
+# DYNAMIC DISPATCH
+
+[[exercises]]
+name = "dyn_dispatch1"
+dir = "04p_dyn"
+hint = """
+`&dyn Shape` is a *trait object*: a reference to some value whose type
+implements `Shape`, but the exact type is only known at runtime. Calling
+`shape.area()` looks up the right `area` function at runtime (*dynamic
+dispatch*).
+
+The keyword `dyn` is required: write `&dyn Shape`, not `&Shape`.
+https://doc.rust-lang.org/book/ch18-02-trait-objects.html"""
+
+[[exercises]]
+name = "dyn_dispatch2"
+dir = "04p_dyn"
+hint = """
+A `Vec<T>` can only hold elements of one type `T`. A `Square` and a `Circle`
+are different types (even different sizes), so they can't be in the same
+vector directly.
+
+A `Box<dyn Shape>` is always the same size (a pointer to the heap plus a
+pointer to the methods), so `Vec<Box<dyn Shape>>` can hold any mix of shapes:
+`vec![Box::new(Square(1.0)), Box::new(Circle(2.0))]`."""
+
+[[exercises]]
+name = "dyn_dispatch3"
+dir = "04p_dyn"
+hint = """
+`-> impl Animal` means "one specific type that implements `Animal`". But this
+function returns a `Dog` in one branch and a `Cat` in another: two different
+types!
+
+`-> Box<dyn Animal>` can return any type that implements `Animal`, decided at
+runtime. Wrap the return values in `Box::new(...)`."""
+
+[[exercises]]
+name = "dyn_dispatch4"
+dir = "04p_dyn"
+hint = """
+A generic function `fn f<T: Shape>(shape: &T)` is copied by the compiler for
+every concrete type (*static dispatch*: fast, the call is known at compile
+time). By default, `T` must have a size known at compile time.
+
+`dyn Shape` has no known size: it could be a `Square` or a `Circle`. To also
+allow `T = dyn Shape`, relax the default bound with `?Sized`:
+`fn f<T: Shape + ?Sized>(shape: &T)`."""
+
+[[exercises]]
+name = "dyn_dispatch5"
+dir = "04p_dyn"
+hint = """
+Not every trait can be used as `dyn Trait`. A method that returns `Self`
+can't be called through a trait object: the caller wouldn't know the size of
+the returned value!
+
+You can exclude such a method from trait objects by adding `where Self: Sized`
+to it. Then the trait can be used with `dyn`, and the method can still be
+called on concrete types.
+https://doc.rust-lang.org/reference/items/traits.html#dyn-compatibility"""
+
+[[exercises]]
+name = "dyn_dispatch6"
+dir = "04p_dyn"
+hint = """
+`Box<dyn Error>` is a trait object for *any* error type. With it as the error
+type, `?` can propagate different kinds of errors from the same function:
+every type implementing the trait `std::error::Error` is converted into a
+`Box<dyn Error>` automatically.
+
+A `&str` can be turned into a `Box<dyn Error>` too: `return Err("...".into());`"""
+
+[[exercises]]
+name = "dyn_dispatch7"
+dir = "04p_dyn"
+hint = """
+Trait objects can be stored in any collection, for example as values of a
+`HashMap<String, Box<dyn Command>>`. This is how plugin systems work: new
+commands can be registered at runtime.
+
+Use `commands.get(name)` to look up a command. It returns an
+`Option<&Box<dyn Command>>`."""
+
+# QUIZ TRAITS HEAP
+
+[[exercises]]
+name = "quiz_traits_heap"
+dir = "quizzes"
+hint = """
+No hints this time ;)"""
+
 # VECS
 
 [[exercises]]
